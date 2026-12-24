@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel do Gustavo</title>
+<meta name="theme-color" content="#0d0806">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<header id="topo"><h1>Painel do Gustavo</h1><button type="button" id="publicar">Publicar</button></header>
+<p id="nota" role="status">Nesta prévia, o que você mudar aparece só neste aparelho. Na versão final, entra com senha e vale para todos.</p>
+<div id="abas"><button type="button" data-a="editar" aria-pressed="true">Editar</button><button type="button" data-a="ver" aria-pressed="false">Ver a página</button></div>
+<main data-aba="editar">
+ <div id="editor">
+  <section><h2>Conteúdos</h2><ol class="lista" data-parede="1"></ol></section>
+  <section><h2>Mais</h2><ol class="lista" data-parede="2"></ol></section>
+  <section id="novo"><h2>Pendurar um quadro novo</h2><div><button type="button" data-n="foto">Foto com link</button><button type="button" data-n="texto">Frase</button><button type="button" data-n="numero">Número</button><button type="button" data-n="agenda">Agenda</button></div></section>
+  <section><h2>Mentorias</h2><div id="ments"></div></section>
+  <section><h2>Contato</h2><div id="cont"></div></section>
+  <button type="button" id="volta">Desfazer tudo e voltar ao original</button>
+ </div>
+ <div id="vista"><iframe title="A página como o visitante vê" src="../index.html"></iframe></div>
+</main>
+<script src="../dados.js" defer></script>
+<script src="painel.js" defer></script>
+</body>
+</html>
