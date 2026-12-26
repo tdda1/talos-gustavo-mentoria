@@ -18,19 +18,22 @@
 <link rel="preload" href="fontes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fotos/gustavo.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="pagina.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(c=>{c.add('js');if(location.hash)return;c.add('carregando');try{sessionStorage.getItem('gustavo-carga')?c.add('breve'):sessionStorage.setItem('gustavo-carga',1)}catch(e){}setTimeout(()=>c.remove('carregando','breve','chegou','abrindo'),9000)})(document.documentElement.classList)</script>
 </head>
 <body>
 <a class="pular" href="#conteudos">Ir direto para os conteúdos</a>
 <main>
 <section id="abertura">
   <canvas id="parede" aria-hidden="true"></canvas>
+  <div id="carga" aria-hidden="true"><b style="--i:0"><i></i></b><b style="--i:1"><i></i></b><b style="--i:2"><i></i></b><b style="--i:3"><i></i></b><b style="--i:4"><i></i></b><b style="--i:5"><i></i></b><b style="--i:6"><i></i></b><b style="--i:7"><i></i></b><b style="--i:8"><i></i></b><b style="--i:9"><i></i></b><b style="--i:10"><i></i></b><b style="--i:11"><i></i></b><b style="--i:12"><i></i></b><b style="--i:13"><i></i></b><b style="--i:14"><i></i></b></div>
   <img id="r" src="sombra.webp" alt="" width="600" height="786">
   <img id="g" src="fotos/gustavo.webp" alt="Gustavo Cavalcante, de camiseta branca, olhando para você" width="1600" height="2095">
+  <div id="veu" aria-hidden="true"></div>
   <div id="mesa"></div>
   <header><span>Gustavo Cavalcante<br><i>19 anos vendendo</i></span><span>Mentor de vendas<br><i>e gestão comercial</i></span></header>
   <h1><span>Gestão é</span><span>olhar o&nbsp;funil.</span></h1>
   <p id="conta"><b>15 atendidos, 8 em reunião, 7 propostas.</b><br><span>Passe o dedo na parede e dobre a base.</span></p>
+  <p id="conto" aria-hidden="true"><span></span><span></span></p>
 </section>
 
 <nav id="guia" aria-label="Nesta página"><a href="#conteudos">Conteúdos</a><a href="#mentorias">Mentorias</a><a href="#mais">Mais</a><a href="#contato">Contato</a></nav>
@@ -68,6 +71,7 @@
 </footer>
 
 <dialog id="folha" aria-labelledby="folha-t"><h3 id="folha-t"></h3><p id="folha-p"></p><ul id="folha-l"></ul><p id="folha-n"></p><button type="button" id="fecha">Fechar</button></dialog>
+<script src="carga.js" defer></script>
 <script src="dados.js" defer></script>
 <script src="pagina.js" defer></script>
 </body>

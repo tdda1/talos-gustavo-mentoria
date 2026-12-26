@@ -98,7 +98,7 @@ document.querySelectorAll('main>section,#pe').forEach(s=>vis.observe(s));
 /* ---------- abertura: 15 frestas, só pinta quando a luz muda ---------- */
 const N=15,CHEIAS=[1,2,4,7,10,12,14],MEIA=9,cv=$('#parede'),x=cv.getContext('2d'),TOPO=62,tab=new Image();
 const luz=new Float32Array(N),par=new Float32Array(N),alvoL=new Float32Array(N),alvoP=new Float32Array(N),tocou=new Uint8Array(N),clarao=new Float32Array(N);
-let W=0,H=0,D=1,p=0,t15,t30,halo,fio,frio,rodando=0,entrada=calmo?1:0,inicio=0;
+let W=0,H=0,D=1,p=0,t15,t30,halo,fio,frio,rodando=0,entrada=calmo||document.documentElement.classList.contains('carregando')?1:0,inicio=0;
 const tela=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*D);c.height=Math.ceil(h*D);const k=c.getContext('2d');k.scale(D,D);return[c,k]};
 function tabuas(n){
   const[c,k]=tela(W,H),q=W/n;let r=7;const al=()=>(r=(r*16807)%2147483647)/2147483647;
@@ -146,6 +146,6 @@ ab.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pressure>0||
 for(const s of['pointerup','pointercancel','pointerleave'])ab.addEventListener(s,()=>ant=null);
 if(matchMedia('(hover:hover) and (pointer:fine)').matches)chama.textContent='Passe o mouse na parede e dobre a base.';
 function parede(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(w===W&&Math.abs(h-H)<2&&t15)return;W=w;H=h;D=Math.min(devicePixelRatio||1,W>900?1.5:2);cv.width=W*D;cv.height=H*D;p=W/N;t15=tabuas(N);t30=tabuas(N*2);pincel();pinta();anda()}
-tab.onload=()=>{estado();luz.set(alvoL);parede()};tab.src='madeira.jpg';
+tab.onload=()=>{estado();luz.set(alvoL);parede();window.__parede=1;document.dispatchEvent(new Event('parede'))};tab.src='madeira.jpg';
 let esp;addEventListener('resize',()=>{clearTimeout(esp);esp=setTimeout(()=>{parede();arruma()},140)});
 })();
